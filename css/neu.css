@@ -1,0 +1,428 @@
+/* Neumorphism-UI: token e componenti. Nessuna dipendenza.
+   Regole d'uso: AGENTS.md. Origine dei valori: GUIDELINES.md. */
+
+/* ---------- 1. Token di base: qui si cambia il tema ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --neu-bg: #eceef3;            /* pagina E superfici: devono coincidere */
+  --neu-lo: #e8eaef;            /* gradiente superficie, lato in alto a sinistra */
+  --neu-hi: #f3f4f8;            /* gradiente superficie, lato in basso a destra */
+  --neu-shade: #c6c9d6;         /* ombra, in basso a destra */
+  --neu-light: #ffffff;         /* luce, in alto a sinistra */
+  --neu-knob: #f8f9fb;          /* pomelli di switch e slider */
+  --neu-ink: #3d4463;
+  --neu-ink-muted: #5f6680;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --neu-bg: #2c2f33;
+  --neu-lo: #282b2f;
+  --neu-hi: #33373c;
+  --neu-shade: #1b1d20;
+  --neu-light: #3d4147;
+  --neu-knob: #4b5058;
+  --neu-ink: #f4f5f7;
+  --neu-ink-muted: #a9adb8;
+}
+
+:root,
+[data-accent="orange"] { --neu-accent-a: #f1a76d; --neu-accent-b: #e78231; --neu-on-accent: #2b1a0c; }
+[data-accent="green"]  { --neu-accent-a: #93f0b1; --neu-accent-b: #7ae08c; --neu-on-accent: #10301b; }
+[data-accent="mint"]   { --neu-accent-a: #54b195; --neu-accent-b: #76f2c7; --neu-on-accent: #0c2a21; }
+[data-accent="violet"] { --neu-accent-a: #5a50d6; --neu-accent-b: #443ac1; --neu-on-accent: #ffffff; }
+/* Il viola delle immagini sparisce sullo scuro: qui e' schiarito */
+[data-theme="dark"][data-accent="violet"],
+[data-theme="dark"] [data-accent="violet"],
+[data-accent="violet"] [data-theme="dark"] { --neu-accent-a: #a9a1ff; --neu-accent-b: #8b80f5; --neu-on-accent: #17123f; }
+
+/* ---------- 2. Token derivati: non ridefinirli nei componenti ----------
+   Ripetuti su ogni attributo di tema, cosi' si ricalcolano anche nei temi annidati. */
+:root,
+[data-theme],
+[data-accent] {
+  --neu-surface: linear-gradient(145deg, var(--neu-lo), var(--neu-hi));
+  --neu-accent: linear-gradient(90deg, var(--neu-accent-a), var(--neu-accent-b));
+
+  /* rilievo: 1 = controlli piccoli, 2 = pulsanti e card, 3 = pannelli */
+  --neu-raised-1: 3px 3px 6px var(--neu-shade), -3px -3px 6px var(--neu-light);
+  --neu-raised-2: 6px 6px 12px var(--neu-shade), -6px -6px 12px var(--neu-light);
+  --neu-raised-3: 12px 12px 24px var(--neu-shade), -12px -12px 24px var(--neu-light);
+  /* incavo: 1 = binari e caselle, 2 = campi e aree */
+  --neu-inset-1: inset 2px 2px 4px var(--neu-shade), inset -2px -2px 4px var(--neu-light);
+  --neu-inset-2: inset 4px 4px 8px var(--neu-shade), inset -4px -4px 8px var(--neu-light);
+
+  --neu-radius-s: 8px;
+  --neu-radius-m: 14px;
+  --neu-radius-l: 24px;
+  --neu-radius-pill: 999px;
+  --neu-font: "Josefin Sans", "Jost", system-ui, sans-serif;
+  --neu-ease: 160ms ease-out;
+}
+
+/* Contorni visibili quando l'ombra da sola non basta */
+:root { --neu-edge: transparent; }
+[data-contrast="more"],
+[data-contrast="more"] [data-theme] { --neu-edge: var(--neu-ink-muted); }
+@media (prefers-contrast: more) {
+  :root, [data-theme] { --neu-edge: var(--neu-ink-muted); }
+}
+
+/* ---------- 3. Base ---------- */
+.neu {
+  background: var(--neu-bg);
+  color: var(--neu-ink);
+  font-family: var(--neu-font);
+  line-height: 1.5;
+}
+.neu, .neu *, .neu *::before, .neu *::after { box-sizing: border-box; }
+.neu :focus-visible,
+.neu-segmented label:focus-within:has(:focus-visible) span {
+  outline: 2px solid var(--neu-ink);
+  outline-offset: 3px;
+}
+.neu-muted { color: var(--neu-ink-muted); }
+.neu-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+
+/* ---------- 4. Superfici ---------- */
+.neu-raised, .neu-card, .neu-well {
+  border: 1px solid var(--neu-edge);
+  border-radius: var(--neu-radius-m);
+}
+.neu-raised { background: var(--neu-surface) border-box; box-shadow: var(--neu-raised-2); }
+.neu-card {
+  padding: 24px;
+  border-radius: var(--neu-radius-l);
+  background: var(--neu-surface) border-box;
+  box-shadow: var(--neu-raised-3);
+}
+.neu-well { padding: 16px; background: var(--neu-bg); box-shadow: var(--neu-inset-2); }
+
+/* Card colorata: solo per un contenuto protagonista */
+.neu-tint { border-color: transparent; color: var(--neu-tint-ink); }
+.neu-tint .neu-muted { color: inherit; }
+.neu-tint[data-tint="teal"]   { background: linear-gradient(135deg, #60ccbb, #4ba4cd) border-box; --neu-tint-ink: #08242c; }
+.neu-tint[data-tint="violet"] { background: linear-gradient(135deg, #7355e0, #9150d8) border-box; --neu-tint-ink: #ffffff; }
+.neu-tint[data-tint="amber"]  { background: linear-gradient(135deg, #ed9d49, #f0b749) border-box; --neu-tint-ink: #2f1c05; }
+
+/* ---------- 5. Pulsanti ---------- */
+.neu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 1px solid var(--neu-edge);
+  border-radius: var(--neu-radius-m);
+  background: var(--neu-surface) border-box;
+  box-shadow: var(--neu-raised-2);
+  color: var(--neu-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow var(--neu-ease);
+}
+.neu-btn:hover { box-shadow: var(--neu-raised-1); }
+.neu-btn:active,
+.neu-btn[aria-pressed="true"],
+.neu-btn[aria-current]:not([aria-current="false"]) {
+  background: var(--neu-bg);
+  box-shadow: var(--neu-inset-2);
+}
+.neu-btn--pill { border-radius: var(--neu-radius-pill); }
+.neu-btn--icon { width: 48px; height: 48px; padding: 0; }
+.neu-btn--icon svg { width: 22px; height: 22px; fill: currentColor; }
+.neu-btn--accent, .neu-btn--accent:active, .neu-btn--accent[aria-pressed="true"] {
+  background: var(--neu-accent) border-box;
+  color: var(--neu-on-accent);
+}
+.neu-btn--accent:active, .neu-btn--accent[aria-pressed="true"] { box-shadow: inset 3px 3px 6px rgb(0 0 0 / .3); }
+.neu-btn:disabled {
+  background: var(--neu-bg);
+  box-shadow: var(--neu-inset-1);
+  color: var(--neu-ink-muted);
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* ---------- 6. Campi ---------- */
+.neu-field { display: grid; gap: 8px; font-weight: 600; }
+.neu-input, .neu-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--neu-edge);
+  border-radius: var(--neu-radius-m);
+  color: var(--neu-ink);
+  font: inherit;
+  font-weight: 400;
+}
+.neu-input { background: var(--neu-bg); box-shadow: var(--neu-inset-2); }
+.neu-input::placeholder { color: var(--neu-ink-muted); opacity: 1; }
+.neu-input[aria-invalid="true"] { border-color: currentColor; }
+textarea.neu-input { min-height: 112px; resize: vertical; }
+.neu-select {
+  appearance: none;
+  padding-inline-end: 44px;
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 0) right 22px center / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 0) right 16px center / 6px 6px no-repeat,
+    var(--neu-surface) border-box;
+  box-shadow: var(--neu-raised-2);
+  cursor: pointer;
+}
+.neu-select option { background: var(--neu-bg); color: var(--neu-ink); }
+
+/* Checkbox, radio e switch: input nativi */
+.neu-choice { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.neu-check, .neu-radio, .neu-switch {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 1px solid var(--neu-edge);
+  border-radius: var(--neu-radius-s);
+  background: var(--neu-bg);
+  box-shadow: var(--neu-inset-1);
+  cursor: pointer;
+}
+.neu-radio { border-radius: 50%; }
+.neu-check:checked, .neu-radio:checked, .neu-switch:checked {
+  background: var(--neu-accent) border-box;
+  box-shadow: var(--neu-raised-1);
+}
+.neu-check::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: var(--neu-on-accent);
+  clip-path: polygon(14% 47%, 0 62%, 38% 100%, 100% 26%, 85% 12%, 37% 70%);
+  transform: scale(0);
+  transition: transform var(--neu-ease);
+}
+.neu-radio::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--neu-on-accent);
+  transform: scale(0);
+  transition: transform var(--neu-ease);
+}
+.neu-check:checked::before, .neu-radio:checked::before { transform: scale(1); }
+.neu-switch {
+  place-content: center start;
+  width: 60px;
+  height: 32px;
+  padding: 3px;
+  border-radius: var(--neu-radius-pill);
+}
+.neu-switch::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--neu-knob);
+  box-shadow: 1px 1px 4px rgb(0 0 0 / .35);
+  transition: transform var(--neu-ease);
+}
+.neu-switch:checked::before { transform: translateX(28px); }
+:is(.neu-input, .neu-select, .neu-check, .neu-radio, .neu-switch, .neu-slider):disabled { opacity: .5; cursor: not-allowed; }
+
+/* Selettore a segmenti: contenitore in rilievo, voce attiva premuta */
+.neu-segmented {
+  display: inline-flex;
+  gap: 6px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--neu-edge);
+  border-radius: var(--neu-radius-m);
+  background: var(--neu-surface) border-box;
+  box-shadow: var(--neu-raised-2);
+}
+.neu-segmented label { position: relative; cursor: pointer; }
+.neu-segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.neu-segmented span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--neu-ink-muted);
+}
+.neu-segmented input:checked + span {
+  border-color: var(--neu-edge);
+  background: var(--neu-bg);
+  box-shadow: var(--neu-inset-1);
+  color: var(--neu-ink);
+  font-weight: 700;
+}
+
+/* Slider: --value (0-100) va aggiornato insieme a value */
+.neu-slider {
+  --thumb: 28px;
+  --fill: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--value, 0) / 100);
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border-radius: var(--neu-radius-pill);
+  background: none;
+  cursor: pointer;
+}
+.neu-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-accent) 0 0 / var(--fill) 100% no-repeat;
+  box-shadow: inset 1px 1px 4px rgb(0 0 0 / .25), 0 0 0 1px var(--neu-edge);
+}
+.neu-slider::-moz-range-track {
+  height: 10px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-accent) 0 0 / var(--fill) 100% no-repeat;
+  box-shadow: inset 1px 1px 4px rgb(0 0 0 / .25), 0 0 0 1px var(--neu-edge);
+}
+.neu-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -9px;
+  border: 7px solid var(--neu-knob);
+  border-radius: 50%;
+  background: var(--neu-shade);
+  box-shadow: 0 0 0 1px var(--neu-edge), 2px 2px 6px rgb(0 0 0 / .3);
+}
+.neu-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 7px solid var(--neu-knob);
+  border-radius: 50%;
+  background: var(--neu-shade);
+  box-shadow: 0 0 0 1px var(--neu-edge), 2px 2px 6px rgb(0 0 0 / .3);
+}
+
+/* ---------- 7. Dati e stato: --value da 0 a 100 ---------- */
+.neu-progress {
+  height: 16px;
+  padding: 3px;
+  border: 1px solid var(--neu-edge);
+  border-radius: var(--neu-radius-pill);
+  box-shadow: var(--neu-inset-1);
+}
+.neu-progress::before {
+  content: "";
+  display: block;
+  width: calc(var(--value, 0) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--neu-accent);
+}
+
+.neu-ring {
+  display: grid;
+  place-items: center;
+  width: 144px;
+  aspect-ratio: 1;
+  padding: 18px;
+  border: 1px solid var(--neu-edge);
+  border-radius: 50%;
+  background: conic-gradient(var(--neu-accent-b) calc(var(--value, 0) * 1%), var(--neu-bg) 0) border-box;
+  box-shadow: var(--neu-raised-2), inset 1px 1px 5px rgb(0 0 0 / .25);
+}
+.neu-ring > * {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--neu-surface);
+  box-shadow: 2px 2px 8px rgb(0 0 0 / .18);
+}
+
+.neu-bars { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.neu-bars li { display: grid; justify-items: center; gap: 8px; font-size: .875rem; }
+.neu-bar {
+  display: flex;
+  align-items: flex-end;
+  width: 18px;
+  height: 140px;
+  padding: 3px;
+  border: 1px solid var(--neu-edge);
+  border-radius: var(--neu-radius-pill);
+  box-shadow: var(--neu-inset-1);
+}
+.neu-bar::before {
+  content: "";
+  width: 100%;
+  height: calc(var(--value, 0) * 1%);
+  border-radius: inherit;
+  background: var(--neu-ink-muted);
+  opacity: .45;
+}
+.neu-bar--accent::before { background: linear-gradient(var(--neu-accent-a), var(--neu-accent-b)); opacity: 1; }
+
+.neu-spinner {
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(transparent 20%, var(--neu-accent-b));
+  mask: radial-gradient(closest-side, transparent 72%, #000 74%);
+  animation: neu-spin 1s linear infinite;
+}
+@keyframes neu-spin { to { transform: rotate(1turn); } }
+
+/* ---------- 8. Elenco di azioni ---------- */
+.neu-menu {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--neu-edge);
+  border-radius: var(--neu-radius-m);
+  background: var(--neu-surface) border-box;
+  box-shadow: var(--neu-raised-3);
+  list-style: none;
+}
+.neu-menu button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.neu-menu button:hover { box-shadow: var(--neu-raised-1); }
+.neu-menu button:active, .neu-menu button[aria-current="true"] {
+  border-color: var(--neu-edge);
+  box-shadow: var(--neu-inset-1);
+  font-weight: 700;
+}
+
+/* ---------- 9. Preferenze di sistema ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .neu *, .neu *::before { transition: none !important; }
+  .neu-spinner { animation-duration: 4s; }
+}
+@media (forced-colors: active) {
+  .neu-check::before, .neu-radio::before, .neu-switch::before, .neu-progress::before, .neu-bar::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+    opacity: 1;
+  }
+  .neu-segmented input:checked + span,
+  .neu-btn[aria-pressed="true"],
+  .neu-btn[aria-current]:not([aria-current="false"]) { border-color: Highlight; }
+  .neu-segmented span { border-color: Canvas; }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it" data-theme="light" data-accent="orange">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neumorphism-UI: esempi</title>
+<link rel="stylesheet" href="../css/neu.css">
+<style>
+  /* Solo impaginazione della demo: lo stile dei componenti sta in neu.css */
+  body { margin: 0; padding: 40px 24px; }
+  main, header { max-width: 1120px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; gap: 24px; align-items: end; margin-bottom: 48px; }
+  h1 { margin: 0 auto 0 0; font-size: 1.75rem; }
+  h2 { margin: 0 0 20px; font-size: 1.125rem; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 56px 48px; align-items: start; }
+  .row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .stack { display: grid; gap: 20px; }
+  .tile { display: grid; place-items: center; width: 84px; height: 84px; padding: 0; }
+  p { margin: 0; }
+</style>
+</head>
+<body class="neu">
+<header>
+  <h1>Neumorphism-UI</h1>
+  <label class="neu-field">Tema
+    <select class="neu-select" data-set="theme"><option value="light">Chiaro</option><option value="dark">Scuro</option></select>
+  </label>
+  <label class="neu-field">Accento
+    <select class="neu-select" data-set="accent"><option value="orange">Arancio</option><option value="green">Verde</option><option value="mint">Menta</option><option value="violet">Viola</option></select>
+  </label>
+  <label class="neu-field">Contorni
+    <select class="neu-select" data-set="contrast"><option value="normal">Solo ombre</option><option value="more">Visibili</option></select>
+  </label>
+</header>
+
+<main>
+  <section>
+    <h2>Superfici</h2>
+    <div class="row">
+      <div class="neu-raised tile" style="box-shadow:var(--neu-raised-1)">1</div>
+      <div class="neu-raised tile">2</div>
+      <div class="neu-raised tile" style="box-shadow:var(--neu-raised-3)">3</div>
+      <div class="neu-well tile" style="box-shadow:var(--neu-inset-1)">In 1</div>
+      <div class="neu-well tile">In 2</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pulsanti</h2>
+    <div class="row">
+      <button class="neu-btn" type="button">Annulla</button>
+      <button class="neu-btn neu-btn--pill neu-btn--accent" type="button">Iscriviti</button>
+      <button class="neu-btn" type="button" aria-pressed="true">Attivo</button>
+      <button class="neu-btn" type="button" disabled>Disabilitato</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Navigazione a icone</h2>
+    <nav class="row" aria-label="Principale">
+      <a class="neu-btn neu-btn--icon" href="#" aria-label="Home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg></a>
+      <a class="neu-btn neu-btn--icon" href="#" aria-label="Statistiche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h3v9H4zm6-7h3v16h-3zm6 5h3v11h-3z"/></svg></a>
+      <a class="neu-btn neu-btn--icon neu-btn--pill" href="#" aria-label="Aggiungi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4h3v6.500H20v3h-6.500V20h-3v-6.500H4v-3h6.500z"/></svg></a>
+    </nav>
+  </section>
+
+  <section class="stack">
+    <h2 style="margin:0">Campi</h2>
+    <label class="neu-field">Nome <input class="neu-input" type="text" placeholder="Es. Anna"></label>
+    <label class="neu-field">Colore <select class="neu-select"><option>Blu</option><option>Rosso</option></select></label>
+    <label class="neu-field">Messaggio <textarea class="neu-input" placeholder="Scrivi qui"></textarea></label>
+  </section>
+
+  <section class="stack">
+    <h2 style="margin:0">Scelte</h2>
+    <div class="row">
+      <label class="neu-choice"><input class="neu-check" type="checkbox"> Email</label>
+      <label class="neu-choice"><input class="neu-check" type="checkbox" checked> SMS</label>
+    </div>
+    <div class="row">
+      <label class="neu-choice"><input class="neu-radio" type="radio" name="piano"> Mese</label>
+      <label class="neu-choice"><input class="neu-radio" type="radio" name="piano" checked> Anno</label>
+    </div>
+    <div class="row">
+      <label class="neu-choice"><input class="neu-switch" type="checkbox" role="switch"> Wi-Fi</label>
+      <label class="neu-choice"><input class="neu-switch" type="checkbox" role="switch" checked> Riscaldamento</label>
+    </div>
+    <fieldset class="neu-segmented" aria-label="Periodo" style="justify-self:start">
+      <label><input type="radio" name="periodo" checked><span>Settimana</span></label>
+      <label><input type="radio" name="periodo"><span>Mese</span></label>
+    </fieldset>
+  </section>
+
+  <section class="stack">
+    <h2 style="margin:0">Slider e avanzamento</h2>
+    <div class="neu-field">
+      <div><label for="volume">Volume</label>: <output for="volume">45</output>%</div>
+      <input class="neu-slider" id="volume" type="range" min="0" max="100" value="45" style="--value:45">
+    </div>
+    <div>
+      <p id="eff" style="margin-bottom:8px">Efficienza: 60%</p>
+      <div class="neu-progress" role="progressbar" aria-labelledby="eff" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--value:60"></div>
+    </div>
+    <div class="row">
+      <div class="neu-ring" role="progressbar" aria-label="Obiettivo" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--value:72"><span class="neu-value">72%</span></div>
+      <div class="neu-spinner" role="status" aria-label="Caricamento"></div>
+    </div>
+  </section>
+
+  <section class="neu-card">
+    <h2>Consumi della settimana</h2>
+    <p class="neu-value">88 kWh</p>
+    <p class="neu-muted" style="margin-bottom:20px">Picco di giovedì</p>
+    <ul class="neu-bars">
+      <li><span class="neu-bar" style="--value:35" role="img" aria-label="31 kWh"></span>Lun</li>
+      <li><span class="neu-bar" style="--value:48" role="img" aria-label="42 kWh"></span>Mar</li>
+      <li><span class="neu-bar" style="--value:62" role="img" aria-label="55 kWh"></span>Mer</li>
+      <li><span class="neu-bar neu-bar--accent" style="--value:100" role="img" aria-label="88 kWh"></span>Gio</li>
+      <li><span class="neu-bar" style="--value:84" role="img" aria-label="74 kWh"></span>Ven</li>
+      <li><span class="neu-bar" style="--value:70" role="img" aria-label="62 kWh"></span>Sab</li>
+      <li><span class="neu-bar" style="--value:55" role="img" aria-label="48 kWh"></span>Dom</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Elenco</h2>
+    <ul class="neu-menu">
+      <li><button type="button" aria-current="true">Milano</button></li>
+      <li><button type="button">Torino</button></li>
+      <li><button type="button">Napoli</button></li>
+    </ul>
+  </section>
+
+  <section class="stack" style="gap:32px">
+    <h2 style="margin:0">Card colorate</h2>
+    <article class="neu-card neu-tint" data-tint="teal"><p>Melbourne</p><p class="neu-value">18 °C</p><p class="neu-muted">Pioggia leggera</p></article>
+    <article class="neu-card neu-tint" data-tint="violet"><p>Sydney</p><p class="neu-value">25 °C</p><p class="neu-muted">Sereno</p></article>
+    <article class="neu-card neu-tint" data-tint="amber"><p>Perth</p><p class="neu-value">31 °C</p><p class="neu-muted">Soleggiato</p></article>
+  </section>
+</main>
+
+<script>
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search); // es. ?theme=dark&accent=mint
+  for (const select of document.querySelectorAll('[data-set]')) {
+    const key = select.dataset.set;
+    if ([...select.options].some(o => o.value === params.get(key))) select.value = params.get(key);
+    const apply = () => { root.dataset[key] = select.value; };
+    select.addEventListener('change', apply);
+    apply();
+  }
+  for (const slider of document.querySelectorAll('.neu-slider')) {
+    slider.addEventListener('input', () => {
+      slider.style.setProperty('--value', (slider.value - slider.min) / (slider.max - slider.min) * 100);
+      document.querySelector(`output[for="${slider.id}"]`).value = slider.value;
+    });
+  }
+</script>
+</body>
+</html>

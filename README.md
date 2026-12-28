@@ -2,6 +2,13 @@
 
 Riferimenti visivi e codice per interfacce neumorfiche.
 
+## Da dove partire
+
+- [AGENTS.md](AGENTS.md): istruzioni e regole per gli agenti AI.
+- [GUIDELINES.md](GUIDELINES.md): analisi degli screenshot e linee guida.
+- [css/neu.css](css/neu.css): token e componenti, senza dipendenze.
+- [examples/index.html](examples/index.html): tutti i componenti; si apre direttamente nel browser.
+
 ## Screenshot
 
 | | |
@@ -13,7 +20,7 @@ Riferimenti visivi e codice per interfacce neumorfiche.
 
 Uno dei riferimenti di partenza: [Neumorphic UI Kit Components su Dribbble](https://dribbble.com/shots/10144213-Neumorphic-Ui-Kit-Components).
 
-## Codice
+## Kit Themesberg (Bootstrap 4)
 
 In `themesberg/` c'è una parte di [Neumorphism UI di Themesberg](https://github.com/themesberg/neumorphism-ui-bootstrap) (Bootstrap 4.3.1), dal commit [`d17658d`](https://github.com/themesberg/neumorphism-ui-bootstrap/commit/d17658d0fea92c140b508088f1fca8a50afdd7c4):
 
